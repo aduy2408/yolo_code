@@ -1,87 +1,89 @@
-<mxfile host="app.diagrams.net" modified="2026-11-25T00:00:00.000Z" agent="OpenAI Codex" version="24.7.17">
+<mxfile host="localhost" agent="OpenAI Codex">
   <diagram id="admin-inference-api" name="Admin Inference API">
-    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+    <mxGraphModel dx="708" dy="886" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-
-        <mxCell id="title" value="Administrative Inference API Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
-          <mxGeometry x="250" y="20" width="600" height="40" as="geometry" />
+        <mxCell id="title" parent="1" style="rounded=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#12304A;strokeColor=#12304A;fontColor=#FFFFFF;fontSize=21;fontStyle=1;" value="Administrative Inference API" vertex="1">
+          <mxGeometry height="52" width="720" x="40" y="20" as="geometry" />
         </mxCell>
-
-        <mxCell id="dashboard" value="Administrative&lt;br&gt;Dashboard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEBFF;strokeColor=#3B82F6;strokeWidth=2;fontSize=16;fontStyle=1;fontColor=#12304A;" vertex="1" parent="1">
-          <mxGeometry x="400" y="90" width="300" height="70" as="geometry" />
+        <mxCell id="dashboard" parent="1" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#12304A;strokeWidth=2;fontColor=#12304A;fontSize=15;fontStyle=1;" value="Admin Dashboard" vertex="1">
+          <mxGeometry height="58" width="210" x="40" y="110" as="geometry" />
         </mxCell>
-
-        <mxCell id="rest" value="REST API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FB;strokeColor=#4B82B8;strokeWidth=2;fontSize=16;fontStyle=1;fontColor=#12304A;" vertex="1" parent="1">
-          <mxGeometry x="350" y="205" width="400" height="55" as="geometry" />
+        <mxCell id="rest" parent="1" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#EAF0F6;strokeColor=#456B8C;strokeWidth=2;fontColor=#243B53;fontSize=15;fontStyle=1;" value="REST API Gateway" vertex="1">
+          <mxGeometry height="58" width="210" x="300" y="110" as="geometry" />
         </mxCell>
-
-        <mxCell id="health" value="GET /health" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;strokeWidth=2;fontSize=15;fontColor=#374151;" vertex="1" parent="1">
-          <mxGeometry x="170" y="310" width="220" height="60" as="geometry" />
+        <mxCell id="health" parent="1" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#F3F5F7;strokeColor=#7B8794;strokeWidth=1;fontColor=#52606D;fontSize=14;fontStyle=1;" value="GET /health" vertex="1">
+          <mxGeometry height="58" width="180" x="560" y="110" as="geometry" />
         </mxCell>
-        <mxCell id="infer" value="POST /infer_image" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF6E8;strokeColor=#2E9D63;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#184D31;" vertex="1" parent="1">
-          <mxGeometry x="660" y="310" width="260" height="60" as="geometry" />
+        <mxCell id="infer" parent="1" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E8F1FA;strokeColor=#2F6690;strokeWidth=2;fontColor=#163A5F;fontSize=14;fontStyle=1;" value="POST /infer_image" vertex="1">
+          <mxGeometry height="58" width="210" x="300" y="220" as="geometry" />
         </mxCell>
-
-        <mxCell id="verification" value="Request Verification" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4CC;strokeColor=#D6A500;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#5F4A00;" vertex="1" parent="1">
-          <mxGeometry x="660" y="425" width="260" height="60" as="geometry" />
+        <mxCell id="verification" parent="1" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFF7E0;strokeColor=#C99A00;strokeWidth=2;fontColor=#6B4E00;fontSize=14;fontStyle=1;" value="Request Verification" vertex="1">
+          <mxGeometry height="58" width="210" x="300" y="315" as="geometry" />
         </mxCell>
-        <mxCell id="routing" value="Model Routing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4CC;strokeColor=#D6A500;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#5F4A00;" vertex="1" parent="1">
-          <mxGeometry x="660" y="525" width="260" height="60" as="geometry" />
+        <mxCell id="routing" parent="1" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E8F1FA;strokeColor=#2F6690;strokeWidth=2;fontColor=#163A5F;fontSize=14;fontStyle=1;" value="Model Routing" vertex="1">
+          <mxGeometry height="58" width="210" x="300" y="410" as="geometry" />
         </mxCell>
-
-        <mxCell id="levir" value="LEVIR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0E5FF;strokeColor=#8B5CF6;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#4C1D95;" vertex="1" parent="1">
-          <mxGeometry x="150" y="635" width="190" height="60" as="geometry" />
+        <mxCell id="levir" parent="1" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#F5F7FA;strokeColor=#627D98;strokeWidth=1;fontColor=#334E68;fontSize=14;fontStyle=1;" value="LEVIR-Ship" vertex="1">
+          <mxGeometry height="58" width="180" x="70" y="510" as="geometry" />
         </mxCell>
-        <mxCell id="tinyperson" value="TinyPerson" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0E5FF;strokeColor=#8B5CF6;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#4C1D95;" vertex="1" parent="1">
-          <mxGeometry x="415" y="635" width="190" height="60" as="geometry" />
+        <mxCell id="tinyperson" parent="1" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#F5F7FA;strokeColor=#627D98;strokeWidth=1;fontColor=#334E68;fontSize=14;fontStyle=1;" value="TinyPerson" vertex="1">
+          <mxGeometry height="58" width="180" x="315" y="510" as="geometry" />
         </mxCell>
-        <mxCell id="varroa" value="Varroa" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0E5FF;strokeColor=#8B5CF6;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#4C1D95;" vertex="1" parent="1">
-          <mxGeometry x="680" y="635" width="190" height="60" as="geometry" />
+        <mxCell id="varroa" parent="1" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#F5F7FA;strokeColor=#627D98;strokeWidth=1;fontColor=#334E68;fontSize=14;fontStyle=1;" value="Varroa" vertex="1">
+          <mxGeometry height="58" width="180" x="560" y="510" as="geometry" />
         </mxCell>
-
-        <mxCell id="inference" value="Inference" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF6E8;strokeColor=#2E9D63;strokeWidth=2;fontSize=16;fontStyle=1;fontColor=#184D31;" vertex="1" parent="1">
-          <mxGeometry x="415" y="745" width="190" height="60" as="geometry" />
+        <mxCell id="inference" parent="1" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E7F6EE;strokeColor=#2D8A58;strokeWidth=2;fontColor=#1B5E3A;fontSize=15;fontStyle=1;" value="Inference Service" vertex="1">
+          <mxGeometry height="58" width="210" x="300" y="610" as="geometry" />
         </mxCell>
-        <mxCell id="response" value="Response" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEBFF;strokeColor=#3B82F6;strokeWidth=2;fontSize=16;fontStyle=1;fontColor=#12304A;" vertex="1" parent="1">
-          <mxGeometry x="415" y="845" width="190" height="60" as="geometry" />
+        <mxCell id="response" parent="1" style="rounded=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#12304A;strokeColor=#12304A;strokeWidth=2;fontColor=#FFFFFF;fontSize=15;fontStyle=1;" value="Response" vertex="1">
+          <mxGeometry height="58" width="210" x="300" y="705" as="geometry" />
         </mxCell>
-
-        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4B5563;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="dashboard" target="rest">
+        <mxCell id="e1" edge="1" parent="1" source="dashboard" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52606D;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#52606D;fontSize=12;" target="rest" value="Admin request">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4B5563;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="rest" target="health">
+        <mxCell id="e2" edge="1" parent="1" source="rest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8794;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#7B8794;fontSize=12;" target="health" value="Health check">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4B5563;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="rest" target="infer">
+        <mxCell id="e3" edge="1" parent="1" source="rest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52606D;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#52606D;fontSize=12;" target="infer" value="Inference request">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4B5563;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="infer" target="verification">
+        <mxCell id="e4" edge="1" parent="1" source="infer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52606D;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#52606D;fontSize=12;" target="verification" value="Payload">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4B5563;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="verification" target="routing">
+        <mxCell id="e5" edge="1" parent="1" source="verification" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52606D;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#52606D;fontSize=12;" target="routing" value="Route">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4B5563;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="routing" target="levir">
+        <mxCell id="e6" edge="1" parent="1" source="routing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8794;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#7B8794;fontSize=12;" target="levir" value="Model">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4B5563;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="routing" target="tinyperson">
+        <mxCell id="e7" edge="1" parent="1" source="routing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8794;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#7B8794;fontSize=12;" target="tinyperson" value="Model">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4B5563;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="routing" target="varroa">
+        <mxCell id="e8" edge="1" parent="1" source="routing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8794;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#7B8794;fontSize=12;" target="varroa" value="Model">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4B5563;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="levir" target="inference">
+        <mxCell id="e9" edge="1" parent="1" source="levir" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;strokeColor=#2D8A58;fontColor=#1B5E3A;exitX=0.5;exitY=1;entryX=0.15;entryY=0;" target="inference" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="590" />
+              <mxPoint x="332" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="tinyperson" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;strokeColor=#2D8A58;fontColor=#1B5E3A;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="inference" value="Features">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4B5563;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="tinyperson" target="inference">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e11" edge="1" parent="1" source="varroa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;strokeColor=#2D8A58;fontColor=#1B5E3A;exitX=0.5;exitY=1;entryX=0.85;entryY=0;" target="inference" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="590" />
+              <mxPoint x="478" y="590" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4B5563;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="varroa" target="inference">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4B5563;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="inference" target="response">
+        <mxCell id="e12" edge="1" parent="1" source="inference" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2D8A58;strokeWidth=1.5;endArrow=block;endFill=1;fontColor=#2D8A58;fontSize=12;" target="response" value="JSON response">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
