@@ -180,8 +180,9 @@ def main() -> None:
     ood = materialize_ood(args.data_root, {source: args.ood_per_source for source in OOD_SOURCES}, args.seed)
     records["unknown"] = ood["unknown"]
     for name in CLASSES[:3]:
-        for split in records[name]:
-            records[name][split] = records[name][split][: args.max_per_class]
+        records[name]["train"] = records[name]["train"][: args.max_per_class]
+        records[name]["val"] = records[name]["val"][: args.max_per_class // 2]
+        records[name]["test"] = records[name]["test"][: args.max_per_class]
     for split in ("train", "val", "test"):
         if any(not records[name][split] for name in CLASSES):
             raise RuntimeError(f"empty split: {split}")
