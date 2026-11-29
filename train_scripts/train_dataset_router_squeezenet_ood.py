@@ -44,6 +44,21 @@ class Letterbox:
         canvas.paste(image, ((self.size - width) // 2, (self.size - height) // 2))
         return canvas
 
+class TrimmedSqueezeNet(nn.Module):
+    def __init__(self, num_classes: int):
+        super().__init__()
+        base = squeezenet1_1(weights=SqueezeNet1_1_Weights.DEFAULT)
+        self.features = nn.Sequential(*list(base.features.children())[:11])
+        self.classifier = nn.Sequential(
+            nn.Dropout(.5),
+            nn.Conv2d(384, num_classes, 1),
+            nn.ReLU(inplace=True),
+            nn.AdaptiveAvgPool2d((1, 1)),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return torch.flatten(self.classifier(self.features(x)), 1)
+
 
 def bucket(path: Path) -> float:
     return int(hashlib.sha1(str(path).encode()).hexdigest()[:8], 16) / 2**32
@@ -163,6 +178,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-root", type=Path, required=True)
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--variant", choices=("full", "trimmed"), default="full")
     ap.add_argument("--epochs", type=int, default=6)
     ap.add_argument("--patience", type=int, default=0)
     ap.add_argument("--workers", type=int, default=0)
@@ -201,17 +217,21 @@ def main() -> None:
     val_loader = DataLoader(make("val", eval_tf), 128, shuffle=False, num_workers=args.workers)
     test_loader = DataLoader(make("test", eval_tf), 128, shuffle=False, num_workers=args.workers)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = squeezenet1_1(weights=SqueezeNet1_1_Weights.DEFAULT)
-    model.classifier[1] = nn.Conv2d(512, len(CLASSES), kernel_size=1)
-    model.num_classes = len(CLASSES)
-    model.to(device)
-    for parameter in model.features.parameters():
-        parameter.requires_grad = False
-    optimizer = torch.optim.AdamW(model.classifier.parameters(), lr=2e-3, weight_decay=1e-4)
+    if args.variant == "trimmed":
+        model = TrimmedSqueezeNet(len(CLASSES)).to(device)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=5e-4, weight_decay=1e-4)
+    else:
+        model = squeezenet1_1(weights=SqueezeNet1_1_Weights.DEFAULT)
+        model.classifier[1] = nn.Conv2d(512, len(CLASSES), kernel_size=1)
+        model.num_classes = len(CLASSES)
+        model.to(device)
+        for parameter in model.features.parameters():
+            parameter.requires_grad = False
+        optimizer = torch.optim.AdamW(model.classifier.parameters(), lr=2e-3, weight_decay=1e-4)
     loss_fn = nn.CrossEntropyLoss(label_smoothing=.05)
     history = []
     for epoch in range(1, args.epochs + 1):
-        if epoch == 2:
+        if args.variant == "full" and epoch == 2:
             for parameter in model.features.parameters():
                 parameter.requires_grad = True
             optimizer = torch.optim.AdamW(model.parameters(), lr=5e-4, weight_decay=1e-4)
@@ -232,7 +252,7 @@ def main() -> None:
     test = metric(model, test_loader, device)
     artifact_root = args.output.parent.parent if args.output.parent.name == "weights" else args.output.parent
     (artifact_root / "weights").mkdir(parents=True, exist_ok=True)
-    payload = {"classes": list(CLASSES), "architecture": "SqueezeNet1.1", "input_size": args.image_size, "resize": "letterbox", "mean": list(MEAN), "std": list(STD), "seed": args.seed, "split_seed": args.split_seed, "epochs": args.epochs, "patience": args.patience, "workers": args.workers, "model_yaml": args.model_yaml, "hf_repo_id": args.hf_repo_id, "counts": counts, "history": history, "test": test, "ood_sources": list(OOD_SOURCES), "visdrone_as": "tinyperson", "nms_iou": 0.5}
+    payload = {"classes": list(CLASSES), "architecture": "Trimmed-SqueezeNet1.1" if args.variant == "trimmed" else "SqueezeNet1.1", "variant": args.variant, "removed_blocks": ["fire11", "fire12"] if args.variant == "trimmed" else [], "input_size": args.image_size, "resize": "letterbox", "mean": list(MEAN), "std": list(STD), "seed": args.seed, "split_seed": args.split_seed, "epochs": args.epochs, "patience": args.patience, "workers": args.workers, "model_yaml": args.model_yaml, "hf_repo_id": args.hf_repo_id, "counts": counts, "history": history, "test": test, "ood_sources": list(OOD_SOURCES), "visdrone_as": "tinyperson", "nms_iou": 0.5}
     checkpoint = {"model": model.state_dict(), "metadata": payload}
     torch.save(checkpoint, args.output)
     torch.save(checkpoint, artifact_root / "weights" / "last.pt")
