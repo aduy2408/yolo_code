@@ -186,6 +186,7 @@ def main() -> None:
     for split in ("train", "val", "test"):
         if any(not records[name][split] for name in CLASSES):
             raise RuntimeError(f"empty split: {split}")
+    counts = {split: {name: len(records[name][split]) for name in CLASSES} for split in ("train", "val", "test")}
 
     train_tf = T.Compose([Letterbox(224), T.RandomHorizontalFlip(), T.ColorJitter(.20, .20, .20, .05), T.ToTensor(), T.Normalize(MEAN, STD)])
     eval_tf = T.Compose([Letterbox(224), T.ToTensor(), T.Normalize(MEAN, STD)])
@@ -223,10 +224,14 @@ def main() -> None:
         history.append(row)
         print(row, flush=True)
     test = metric(model, test_loader, device)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"classes": list(CLASSES), "architecture": "SqueezeNet1.1", "input_size": 224, "resize": "letterbox", "mean": list(MEAN), "std": list(STD), "seed": args.seed, "epochs": args.epochs, "history": history, "test": test, "ood_sources": list(OOD_SOURCES), "visdrone_as": "tinyperson", "nms_iou": 0.5}
-    torch.save({"model": model.state_dict(), "metadata": payload}, args.output)
-    args.output.with_suffix(".json").write_text(json.dumps(payload, indent=2))
+    artifact_root = args.output.parent.parent if args.output.parent.name == "weights" else args.output.parent
+    (artifact_root / "weights").mkdir(parents=True, exist_ok=True)
+    payload = {"classes": list(CLASSES), "architecture": "SqueezeNet1.1", "input_size": 224, "resize": "letterbox", "mean": list(MEAN), "std": list(STD), "seed": args.seed, "epochs": args.epochs, "counts": counts, "history": history, "test": test, "ood_sources": list(OOD_SOURCES), "visdrone_as": "tinyperson", "nms_iou": 0.5}
+    checkpoint = {"model": model.state_dict(), "metadata": payload}
+    torch.save(checkpoint, args.output)
+    torch.save(checkpoint, artifact_root / "weights" / "last.pt")
+    (artifact_root / "router_metrics.json").write_text(json.dumps(payload, indent=2))
+    (artifact_root / "results.csv").write_text("epoch,train_loss,val_accuracy,val_mean_confidence\n" + "\n".join(f"{row['epoch']},{row['train_loss']},{row['val']['accuracy']},{row['val']['mean_confidence']}" for row in history) + "\n")
     print(json.dumps({"artifact": str(args.output), "parameters": sum(p.numel() for p in model.parameters()), "test": test}, indent=2), flush=True)
 
 
