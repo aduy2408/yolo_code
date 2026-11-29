@@ -164,6 +164,12 @@ def main() -> None:
     ap.add_argument("--data-root", type=Path, required=True)
     ap.add_argument("--output", type=Path, required=True)
     ap.add_argument("--epochs", type=int, default=6)
+    ap.add_argument("--patience", type=int, default=0)
+    ap.add_argument("--workers", type=int, default=0)
+    ap.add_argument("--split-seed", type=int, default=42)
+    ap.add_argument("--image-size", type=int, default=224)
+    ap.add_argument("--model-yaml", default="squeezenet1_1")
+    ap.add_argument("--hf-repo-id", default="")
     ap.add_argument("--max-per-class", type=int, default=1000)
     ap.add_argument("--ood-per-source", type=int, default=250)
     ap.add_argument("--visdrone-per-split", type=int, default=500)
@@ -173,8 +179,8 @@ def main() -> None:
     torch.manual_seed(args.seed)
     torch.cuda.manual_seed_all(args.seed)
 
-    records = known_records(args.data_root, args.seed)
-    visdrone = materialize_visdrone(args.data_root, args.visdrone_per_split, args.seed)
+    records = known_records(args.data_root, args.split_seed)
+    visdrone = materialize_visdrone(args.data_root, args.visdrone_per_split, args.split_seed)
     for split in visdrone:
         records["tinyperson"][split].extend(visdrone[split])
     ood = materialize_ood(args.data_root, {source: args.ood_per_source for source in OOD_SOURCES}, args.seed)
@@ -188,12 +194,12 @@ def main() -> None:
             raise RuntimeError(f"empty split: {split}")
     counts = {split: {name: len(records[name][split]) for name in CLASSES} for split in ("train", "val", "test")}
 
-    train_tf = T.Compose([Letterbox(224), T.RandomHorizontalFlip(), T.ColorJitter(.20, .20, .20, .05), T.ToTensor(), T.Normalize(MEAN, STD)])
-    eval_tf = T.Compose([Letterbox(224), T.ToTensor(), T.Normalize(MEAN, STD)])
+    train_tf = T.Compose([Letterbox(args.image_size), T.RandomHorizontalFlip(), T.ColorJitter(.20, .20, .20, .05), T.ToTensor(), T.Normalize(MEAN, STD)])
+    eval_tf = T.Compose([Letterbox(args.image_size), T.ToTensor(), T.Normalize(MEAN, STD)])
     make = lambda split, transform: ManifestSet([item for name in CLASSES for item in records[name][split]], transform)
-    loader = DataLoader(make("train", train_tf), 64, shuffle=True, num_workers=0, pin_memory=True)
-    val_loader = DataLoader(make("val", eval_tf), 128, shuffle=False, num_workers=0)
-    test_loader = DataLoader(make("test", eval_tf), 128, shuffle=False, num_workers=0)
+    loader = DataLoader(make("train", train_tf), 64, shuffle=True, num_workers=args.workers, pin_memory=True)
+    val_loader = DataLoader(make("val", eval_tf), 128, shuffle=False, num_workers=args.workers)
+    test_loader = DataLoader(make("test", eval_tf), 128, shuffle=False, num_workers=args.workers)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = squeezenet1_1(weights=SqueezeNet1_1_Weights.DEFAULT)
     model.classifier[1] = nn.Conv2d(512, len(CLASSES), kernel_size=1)
@@ -226,7 +232,7 @@ def main() -> None:
     test = metric(model, test_loader, device)
     artifact_root = args.output.parent.parent if args.output.parent.name == "weights" else args.output.parent
     (artifact_root / "weights").mkdir(parents=True, exist_ok=True)
-    payload = {"classes": list(CLASSES), "architecture": "SqueezeNet1.1", "input_size": 224, "resize": "letterbox", "mean": list(MEAN), "std": list(STD), "seed": args.seed, "epochs": args.epochs, "counts": counts, "history": history, "test": test, "ood_sources": list(OOD_SOURCES), "visdrone_as": "tinyperson", "nms_iou": 0.5}
+    payload = {"classes": list(CLASSES), "architecture": "SqueezeNet1.1", "input_size": args.image_size, "resize": "letterbox", "mean": list(MEAN), "std": list(STD), "seed": args.seed, "split_seed": args.split_seed, "epochs": args.epochs, "patience": args.patience, "workers": args.workers, "model_yaml": args.model_yaml, "hf_repo_id": args.hf_repo_id, "counts": counts, "history": history, "test": test, "ood_sources": list(OOD_SOURCES), "visdrone_as": "tinyperson", "nms_iou": 0.5}
     checkpoint = {"model": model.state_dict(), "metadata": payload}
     torch.save(checkpoint, args.output)
     torch.save(checkpoint, artifact_root / "weights" / "last.pt")
